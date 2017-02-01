@@ -31,13 +31,44 @@ Thus the web application will generate a DN from the username with a fixed confi
 
 ### LDAP Proxy Behaviour
 
+The LDAP proxy receives the DN of the user in the User-Bind. But it has to
+verify the username and the password against privacyIDEA.
+
+The LDAP proxy could be configured like
+
+   User_Bind_Mask = "cn=(.*),ou=some_OU,dc=company,dc=com"
+
+If the configuration parameter ``User_Bind_Mask`` is available it does
+not have to query the LDAP but can simple deduce the login name from the DN.
+It then can verify the *username* and the *OTP/password*.
+
 ## No Service Account. User-Bind and User-Search
 
 After the user binds to the LDAP, the application uses this connection 
 to do a LDAPSearchRequest in the user context. Thus the application will usually only fetch
 attributes of the user.
 
+Still the users probably are located in *one* container in the LDAP directory. Otherwise
+the application could not find the user.
+
 ### LDAP Proxy Behaviour
+
+Also in this case the ``User_Bind_Mask`` parameter can be used to convert the *DN* to the *username*.
+This is for authenticating the user against privacyIDEA.
+
+But the application could also issue User-Search Requests. The LDAP proxy
+needs to issue the request to the originial LDAP server. But the LDAP proxy
+does not know the LDAP password of the user. So the LDAP proxy needs a 
+*proxy service account*, that can be used to issue the search request.
+
+The following parameters could be be used:
+
+   Allow_Service_Account_Search = True
+   Service_Account_DN = ...
+   Service_Accoutn_Password = ...
+
+Maybe we could omit the ``Allow_Service_Account_Search`` parameter and only do
+the service account search if the ``Service_Account_DN`` exists.
 
 ## Service Account
 
