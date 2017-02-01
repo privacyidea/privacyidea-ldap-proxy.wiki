@@ -13,7 +13,7 @@ At first we are regarding these three sceanrios:
 2. No Service Account, Only User-Bind and User-Search
 3. Service Account, User-Binds and Service Search
 
-## No Service Accout. Only User-Bind.
+## No Service Account. Only User-Bind.
 
 The application does not use any service account.
 The user is authenticated by a bind request. The user usually logs in with a 
@@ -21,7 +21,7 @@ The user is authenticated by a bind request. The user usually logs in with a
 
 Thus the application knows a mapping like 
 
-   cn=*username*,ou=some_OU,dc=company,dc=com
+    cn=*username*,ou=some_OU,dc=company,dc=com
 
 Thus the web application will generate a DN from the username with a fixed configuration.
 
@@ -36,7 +36,7 @@ verify the username and the password against privacyIDEA.
 
 The LDAP proxy could be configured like
 
-   User_Bind_Mask = "cn=(.*),ou=some_OU,dc=company,dc=com"
+    User_Bind_Mask = "cn=(.*),ou=some_OU,dc=company,dc=com"
 
 If the configuration parameter ``User_Bind_Mask`` is available it does
 not have to query the LDAP but can simple deduce the login name from the DN.
@@ -63,10 +63,10 @@ does not know the LDAP password of the user. So the LDAP proxy needs a
 
 The following parameters could be be used:
 
-   Allow_Service_Account_Search = True
-   Service_Account_DN = ...
-   Service_Accoutn_Password = ...
-
+    Allow_Service_Account_Search = True
+    Service_Account_DN = ...
+    Service_Accoutn_Password = ...
+ 
 Maybe we could omit the ``Allow_Service_Account_Search`` parameter and only do
 the service account search if the ``Service_Account_DN`` exists.
 
