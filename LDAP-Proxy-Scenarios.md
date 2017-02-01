@@ -70,6 +70,48 @@ The following parameters could be be used:
 Maybe we could omit the ``Allow_Service_Account_Search`` parameter and only do
 the service account search if the ``Service_Account_DN`` exists.
 
-## Service Account
+## Application with Service Account
+
+The Application needs a service account if the application needs to
+enumerate the users (e.g. for role assignment) or if the users are located at
+different locations in the LDAP directory.
+
+The user logs in with the *username*.
+
+The application could probably use the service account to determine the *DN* of the 
+user.
+
+*username1* -> DN: cn=username1,ou=finance,ou=stockholm,dc=company,dc=com
+*username2* -> DN: cn=username2,ou=consulting,ou=berlin,dc=company,dc=com
+
+Thus we assume the application to run the following flow:
+
+1. *Service-Account-Bind*
+2. *Service-Account-Search* to determine the DN of the username
+3. *User-Bind* with the provided credentials
+4. *User-Search* to show the user his mobile number ;-)
 
 ### LDAP Proxy Behaviour
+
+The LDAP proxy has to issue step 1 and 2 against the original LDAP. 
+Thus the LDAP proxy will to a *Service-Account-Bind* and *Service-Account-Search* against the
+original LDAP.
+
+### Konfiguration
+
+To be able to do so, the LDAP proxy gets a list of *DNs*, that are directly forwarded to the orignial LDAP directory. The *Service-account-bind* request, that appears at the LDAP proxy, in fact contains the LDAP password.
+
+> **note:** This could also be a user account, that is not supposed to authenticate against privacyIDEA!
+
+    service_accounts = ["CN=service1,ou=...", "CN=service2,ou=..."]
+
+Then the LDAP proxy needs to identify the *User-Bind* in step 3. In fact this is a BIND request of a DN, that
+is not contained in the ``service_accounts`` parameters.
+
+But the LDAP proxy needs to convert the *User-DN* to a *username*. For this the LDAP proxy needs a service account.
+It could use the parameters ``Serivce_account_DN`` and ``service_account_password`` from the first scenario.
+
+Now the LDAP proxy knows the *username* and can check against privacyIDEA and send the corresponding response to the *User-Bind*.
+
+**TODO**: Do we need to distinguish between User-Search and Service-Account-Search or do we use the internal *Serive-Account-DN* for all searches?
+
