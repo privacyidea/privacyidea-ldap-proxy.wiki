@@ -70,6 +70,8 @@ The following parameters could be be used:
 Maybe we could omit the ``Allow_Service_Account_Search`` parameter and only do
 the service account search if the ``Service_Account_DN`` exists.
 
+**Current Approach**: Once the user has been authenticated successfully against the privacyIDEA server, the LDAP proxy sends a bind request using the service account credentials to the LDAP backend. If a specific config option is set, the LDAP proxy forwards all search requests received on the connection to the LDAP server, where they get executed in the context of the service account.
+
 ## Application with Service Account
 
 The Application needs a service account if the application needs to
