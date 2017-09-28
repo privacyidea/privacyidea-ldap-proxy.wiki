@@ -13,4 +13,4 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 
 ## BookStack
 
-* BookStack: needs `allow-connection-reuse = true`
+* needs `allow-connection-reuse = true`
