@@ -33,6 +33,11 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 * needs `allow-connection-reuse = true`
 * todo: does it send subsequent bind requests?
 
+### Bugzilla
+
+* needs `allow-connection-reuse = true`
+* todo: does it send subsequent bind requests?
+
 ## Incompatible
 
 ### Odoo Community Edition
