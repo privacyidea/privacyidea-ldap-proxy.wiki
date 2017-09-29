@@ -24,6 +24,10 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 * needs `allow-connection-reuse = true`
 * todo: does it send subsequent bind requests?
 
+### redmine
+
+* seems to work pretty fine
+
 ## Incompatible
 
 ### Odoo Community Edition
