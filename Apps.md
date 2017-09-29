@@ -12,14 +12,17 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 * see #32
 * app cache: untested
 * needs `ignore-search-result-references = false`, `allow-connection-reuse = true`, `forward-anonymous-binds = true`
+* todo: does it send subsequent bind requests?
 
 ### BookStack
 
 * needs `allow-connection-reuse = true`
+* todo: does it send subsequent bind requests?
 
 ### gitlab 10.0.2
 
 * needs `allow-connection-reuse = true`
+* todo: does it send subsequent bind requests?
 
 ## Incompatible
 
