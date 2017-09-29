@@ -17,6 +17,10 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 
 * needs `allow-connection-reuse = true`
 
+### gitlab 10.0.2
+
+* needs `allow-connection-reuse = true`
+
 ## Incompatible
 
 ### Odoo Community Edition
