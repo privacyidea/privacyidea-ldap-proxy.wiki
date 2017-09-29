@@ -1,16 +1,24 @@
 Here, we will collect apps which are known to be working with the privacyIDEA LDAP proxy.
 
-## ownCloud
+## Compatible
+
+### ownCloud
 * `<10.0.3`: needs the bind cache
 * `>=10.0.3`: bind cache can be deactivated
 * realm mapping via app cache is possible
 
-## Zammad
+### Zammad
 
 * see #32
 * app cache: untested
 * needs `ignore-search-result-references = false`, `allow-connection-reuse = true`, `forward-anonymous-binds = true`
 
-## BookStack
+### BookStack
 
 * needs `allow-connection-reuse = true`
+
+## Incompatible
+
+### Odoo Community Edition
+
+* The standard ldap plugin authenticates the user pretty often, which fails with OTP
