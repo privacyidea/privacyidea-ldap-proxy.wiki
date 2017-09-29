@@ -28,6 +28,11 @@ Here, we will collect apps which are known to be working with the privacyIDEA LD
 
 * seems to work pretty fine
 
+### moodle
+
+* needs `allow-connection-reuse = true`
+* todo: does it send subsequent bind requests?
+
 ## Incompatible
 
 ### Odoo Community Edition
